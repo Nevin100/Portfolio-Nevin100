@@ -62,11 +62,14 @@ const N = POINTS.length;
 const STEP_MS = 6000;
 const pad = (n) => String(n).padStart(2, "0");
 
-/** Pin and scroll through the points on big screens; tap through them on phones. */
+/**
+ * Pin and scroll through the points on laptops and up; tap through them on phones.
+ * Short laptop windows (under 760px tall) get a compact stage so it still fits.
+ */
 function usePinned() {
   const [pinned, setPinned] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 680px)");
+    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 560px)");
     const set = () => setPinned(mq.matches);
     set();
     mq.addEventListener("change", set);
@@ -174,19 +177,19 @@ export default function WhatIBring() {
       <div className={pinned ? "sticky top-0 flex h-svh items-center px-6 pt-16" : ""}>
         <div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
           <div className="flex flex-col">
-            <SplitTitle strong="Build. Ship." light="Lead." index={1} stack className="lg:!text-6xl" />
+            <SplitTitle strong="Build. Ship." light="Lead." index={1} stack className="lg:!text-6xl [@media(max-height:760px)]:lg:!text-5xl" />
             <Reveal delay={0.12}>
-              <p className="body-3 mt-6 text-base-content/60">
+              <p className="body-3 mt-6 text-base-content/60 [@media(max-height:760px)]:lg:hidden">
                 I care less about the model call and more about everything around it: the data, the review loop, the deploy and the people who use it.
               </p>
             </Reveal>
 
-            <Reveal delay={0.16} as="ol" className="mt-8 border-t hairline" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+            <Reveal delay={0.16} as="ol" className="mt-8 border-t hairline [@media(max-height:760px)]:lg:mt-6" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
               {POINTS.map((pt, i) => {
                 const on = i === active;
                 return (
                   <li key={pt.title} className="relative border-b hairline">
-                    <button type="button" onClick={() => choose(i)} aria-pressed={on} className="flex w-full items-center gap-4 py-3 text-left">
+                    <button type="button" onClick={() => choose(i)} aria-pressed={on} className="flex w-full items-center gap-4 py-3 text-left [@media(max-height:760px)]:lg:py-2">
                       <span className={`caption-4 font-mono transition-colors duration-300 ${on ? "text-primary" : "text-base-content/30"}`}>{pad(i + 1)}</span>
                       <span className={`title-2 transition-colors duration-300 ${on ? "text-base-content" : "text-base-content/50 hover:text-base-content/80"}`}>{pt.title}</span>
                     </button>
@@ -196,7 +199,7 @@ export default function WhatIBring() {
               })}
             </Reveal>
 
-            <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center gap-4">
+            <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center gap-4 [@media(max-height:760px)]:lg:mt-6">
               <img src={profile} alt="Portrait of Nevin Bali" width={200} height={200} loading="lazy" decoding="async" className="h-14 w-14 rounded-xl object-cover" />
               <div className="min-w-[12rem] flex-1">
                 <p className="title-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-base-content">
@@ -206,7 +209,7 @@ export default function WhatIBring() {
                     Open to work
                   </span>
                 </p>
-                <p className="caption-2 mt-1 flex flex-wrap gap-x-4 gap-y-1 text-base-content/50">
+                <p className="caption-2 mt-1 flex flex-wrap gap-x-4 gap-y-1 text-base-content/50 [@media(max-height:760px)]:lg:hidden">
                   <span className="inline-flex items-center gap-1">
                     <GraduationCap size={14} />
                     B.Tech CSE, MSIT · 2027 · CGPA 9.7
@@ -237,14 +240,18 @@ export default function WhatIBring() {
           </div>
 
           <Reveal delay={0.1} className="relative flex flex-col">
-            <Wireframe shape="ico" className="absolute -top-24 right-2 hidden h-20 w-20 lg:block" />
-            <TiltCard max={5} className="relative">
+            <Wireframe shape="ico" className="absolute -top-24 right-2 hidden h-20 w-20 lg:block [@media(max-height:760px)]:!hidden" />
+            {/* On short windows the frame is capped by height, so the caption still fits. */}
+            <TiltCard max={5} className="relative w-full lg:max-w-[calc((100svh-16rem)*1.6)]">
               <Frame p={p} reduce={reduce} />
             </TiltCard>
-            <div className="relative mt-6 min-h-28" aria-live="polite">
-              <AnimatePresence mode="wait" initial={false}>
+            {/* Captions stack in one grid cell and crossfade. mode="wait" could
+                leave the old caption stuck when scrolling skips through points. */}
+            <div className="relative mt-6 grid min-h-28 [@media(max-height:760px)]:lg:mt-4" aria-live="polite">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={active}
+                  className="[grid-area:1/1]"
                   initial={{ opacity: 0, y: reduce ? 0 : 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: reduce ? 0 : -8 }}
