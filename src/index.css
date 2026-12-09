@@ -1,12 +1,161 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playwrite+NG+Modern:wght@100..400&display=swap');
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root{
-  font-family: "Inter",sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-base-100 text-base-content font-sans;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--ember-rgb) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid oklch(var(--p));
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
-body{
-  overflow-x: hidden
+/* Named text styles from the landing-page-design skill (B1).
+   Every piece of text uses one of these instead of loose size + weight. */
+@layer components {
+  .heading-1 { @apply text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl; }
+  .heading-2 { @apply text-4xl font-semibold tracking-tight lg:text-5xl; }
+  .heading-3 { @apply text-3xl font-semibold tracking-tight lg:text-4xl; }
+  .heading-4 { @apply text-3xl font-semibold tracking-tight; }
+  .heading-5 { @apply text-2xl font-semibold tracking-tight; }
+  .heading-6 { @apply text-xl font-semibold; }
+
+  .title-1 { @apply text-xl font-medium; }
+  .title-2 { @apply text-lg font-medium; }
+  .title-3 { @apply text-base font-medium; }
+  .title-4 { @apply text-sm font-medium; }
+  .title-5 { @apply text-xs font-medium; }
+
+  .body-1 { @apply text-base font-semibold; }
+  .body-2 { @apply text-base font-medium; }
+  .body-3 { @apply text-base font-normal; }
+  .body-4 { @apply text-sm font-semibold; }
+  .body-5 { @apply text-sm font-medium; }
+  .body-6 { @apply text-sm font-normal; }
+
+  .button-lg { @apply text-lg font-semibold; }
+  .button-md { @apply text-base font-semibold; }
+  .button-sm { @apply text-sm font-semibold; }
+  .button-xsm { @apply text-xs font-semibold; }
+
+  .caption-1 { @apply text-sm font-medium; }
+  .caption-2 { @apply text-sm font-normal; }
+  .caption-3 { @apply text-xs font-semibold; }
+  .caption-4 { @apply text-xs font-medium; }
+  .caption-5 { @apply text-xs font-normal; }
+
+  /* Display type: huge and light. A deliberate exception to the skill's
+     semibold headings, chosen by Nevin for the run's look. Sizes stay on
+     Tailwind's scale steps. */
+  .display-1 { @apply text-4xl font-light leading-none tracking-tight sm:text-6xl lg:text-7xl 2xl:text-8xl; }
+  .display-2 { @apply text-4xl font-light leading-none tracking-tight sm:text-5xl lg:text-6xl; }
+
+  /* Split section headline: a heavy word set against a thin ember one,
+     both uppercase. Weight stays at bold, never black. */
+  .split-title { @apply text-5xl uppercase leading-none tracking-tight sm:text-6xl lg:text-7xl xl:text-8xl; }
+  .split-strong { @apply font-bold text-base-content; letter-spacing: -0.04em; }
+  .split-light { @apply font-extralight text-primary; letter-spacing: -0.02em; }
+  .split-index { @apply caption-4 ml-2 align-top font-mono normal-case tracking-normal text-base-content/40; }
+
+  /* Huge figure for number rows: heavy, tight, tabular. */
+  .figure { @apply text-5xl font-bold leading-none tabular-nums sm:text-6xl lg:text-7xl; letter-spacing: -0.045em; }
+
+  /* Big uppercase caption that sits on images and cards. */
+  .shout { @apply text-2xl font-bold uppercase leading-none sm:text-3xl lg:text-4xl; letter-spacing: -0.03em; }
+
+  /* HUD control: mono, uppercase, hairline box. */
+  .btn-hud {
+    @apply button-xsm inline-flex items-center gap-2 rounded-md border bg-base-100/60 px-3 py-2 font-mono uppercase tracking-widest text-base-content/80 backdrop-blur-md;
+    border-color: var(--line-strong);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-hud:hover { @apply bg-base-300 text-base-content; transform: translateY(-1px); }
+  .btn-hud:active { transform: scale(0.98); }
+
+  .hud-label {
+    @apply caption-4 font-mono uppercase tracking-widest text-base-content/50;
+  }
+
+  /* Hero heading: the one place a gradient is allowed, on text only (B5). */
+  .hero-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #ffffff, #9b9b9b);
+  }
+  [data-theme="ember-light"] .hero-gradient {
+    background-image: linear-gradient(90deg, #000000, #666666);
+  }
+
+  /* Surfaces */
+  .surface {
+    @apply rounded-2xl border bg-base-200;
+    border-color: var(--line);
+  }
+  .hairline {
+    border-color: var(--line);
+  }
+
+  /* Buttons: 8px / 12px padding per B2, full state set per B9. */
+  .btn-primary-ember {
+    @apply button-md inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2 text-primary-content shadow-ember;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-primary-ember:hover { transform: translateY(-2px); }
+  .btn-primary-ember:active { transform: scale(0.98); }
+
+  .btn-ghost-ember {
+    @apply button-md inline-flex items-center justify-center gap-2 rounded-xl border bg-base-200 px-3 py-2 text-base-content;
+    border-color: var(--line-strong);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-ghost-ember:hover { @apply bg-base-300; transform: translateY(-2px); }
+  .btn-ghost-ember:active { transform: scale(0.98); }
+
+  .chip {
+    @apply caption-4 inline-flex items-center rounded-lg border bg-base-300 px-2 py-1 text-base-content/70;
+    border-color: var(--line);
+  }
+
+  .eyebrow-signal {
+    @apply caption-3 font-mono uppercase tracking-widest text-signal;
+  }
+
+  /* Big numbers: mono and tabular so counting digits do not jitter. */
+  .metric {
+    @apply font-mono tabular-nums tracking-tight;
+  }
+
+  .eyebrow {
+    @apply caption-3 font-mono uppercase tracking-widest text-primary;
+  }
 }

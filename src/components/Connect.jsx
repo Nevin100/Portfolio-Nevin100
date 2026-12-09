@@ -1,253 +1,280 @@
 /* eslint-disable react/prop-types */
-/* eslint-disable no-unused-vars */
-"use client";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import {
-  FaLinkedin, FaGithub, FaEnvelope, FaUser, FaEnvelopeOpenText,
-  FaGithubAlt, FaLink, FaPaperPlane, FaCheckCircle, FaTimesCircle,
-} from "react-icons/fa";
-import { SiLeetcode, SiHackerrank } from "react-icons/si";
-import { Code2, Rss, Newspaper, BookOpen } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, PaperPlaneTilt, CheckCircle, WarningCircle, CircleNotch, Copy, Check } from "@phosphor-icons/react";
+import { SiGithub, SiLeetcode, SiDevdotto, SiHashnode, SiX, SiInstagram } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
+
+import Section from "./ui/Section";
+import { EASE, Reveal } from "../lib/motion";
+import { EMAIL, RESUME_URL, SOCIALS } from "../lib/site";
 
 const EMAILJS_SERVICE_ID = "service_nosk5as";
 const EMAILJS_TEMPLATE_ID = "template_aeuohlj";
 const EMAILJS_PUBLIC_KEY = "Cbd9cT9wFkGdasJv1";
 
-// Brand/platform colors kept as-is — LinkedIn blue, LeetCode orange, HackerRank emerald,
-// Hashnode sky, daily.dev violet are recognizable platform identity colors, not theme accents.
 const PROFILES = [
-  { name: "GitHub", tag: "Connect", handle: "@Nevin100", glimpse: "98+ public repos · open source", href: "https://github.com/Nevin100", Icon: FaGithub, color: "hover:text-base-content hover:border-base-content/30" },
-  { name: "LinkedIn", tag: "Connect", handle: "@nevinbali1012", glimpse: "Full-stack SDE · open to opportunities", href: "https://linkedin.com/in/nevinbali1012", Icon: FaLinkedin, color: "hover:text-blue-400 hover:border-blue-400/50" },
-  { name: "LeetCode", tag: "Practice", handle: "@Nevin_100", glimpse: "50-day streak · Arrays, Strings, DP", href: "https://leetcode.com/u/Nevin_100/", Icon: SiLeetcode, color: "hover:text-orange-400 hover:border-orange-400/50" },
-  { name: "HackerRank", tag: "Practice", handle: "@Nevin-Bali100", glimpse: "Problem-solving badges", href: "https://www.hackerrank.com/profile/opopopopop100000", Icon: SiHackerrank, color: "hover:text-emerald-400 hover:border-emerald-400/50" },
-  { name: "NeetCode", tag: "Practice", handle: "@Nevin-Bali100", glimpse: "Structured DSA practice", href: "https://neetcode.io/practice", Icon: Code2, color: "hover:text-yellow-400 hover:border-yellow-400/50" },
-  { name: "dev.to", tag: "Writing", handle: "@Nevin-Bali100", glimpse: "devdocxai series", href: "https://dev.to/nevin100", Icon: Rss, color: "hover:text-base-content hover:border-base-content/30" },
-  { name: "daily.dev", tag: "Writing", handle: "@nevinbali100", glimpse: "devdocxai series", href: "https://daily.dev/nevinbali100", Icon: Newspaper, color: "hover:text-violet-400 hover:border-violet-400/50" },
-  { name: "Hashnode", tag: "Writing", handle: "@nevinbali100", glimpse: "devdocxai series", href: "https://nevinbali.hashnode.dev/", Icon: BookOpen, color: "hover:text-sky-400 hover:border-sky-400/50" },
-  { name: "Email", tag: "Connect", handle: "nevinbali10@gmail.com", glimpse: "Direct message, fastest reply", href: "mailto:nevinbali10@gmail.com", Icon: FaEnvelope, color: "hover:text-red-400 hover:border-red-400/50" },
+  { name: "GitHub", handle: "@Nevin100", href: SOCIALS.github, Icon: SiGithub },
+  { name: "LinkedIn", handle: "@nevinbali1012", href: SOCIALS.linkedin, Icon: FaLinkedin },
+  { name: "X", handle: "@nevvv_devvv", href: SOCIALS.x, Icon: SiX },
+  { name: "Instagram", handle: "@nevvv_devvvv", href: SOCIALS.instagram, Icon: SiInstagram },
+  { name: "LeetCode", handle: "@Nevin_100", href: SOCIALS.leetcode, Icon: SiLeetcode },
+  { name: "dev.to", handle: "@nevin100", href: SOCIALS.devto, Icon: SiDevdotto },
+  { name: "Hashnode", handle: "nevinbali", href: SOCIALS.hashnode, Icon: SiHashnode },
 ];
 
-const TAG_COLOR = { Connect: "text-primary bg-primary/10", Practice: "text-accent bg-accent/10", Writing: "text-secondary bg-secondary/10" };
+const EMPTY = { name: "", email: "", message: "", github: "", meeting: "" };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const INITIAL_FORM = { name: "", email: "", message: "", github: "", meeting: "" };
-const INITIAL_ERRORS = { name: "", email: "", message: "" };
-
-export default function Connect() {
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [errors, setErrors] = useState(INITIAL_ERRORS);
-  const [status, setStatus] = useState("idle");
-  const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
-  const cardRef = useRef(null);
-
-  useEffect(() => {
-    const handler = (e) => {
-      if (!cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
-      setMousePos({ x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height });
-    };
-    window.addEventListener("mousemove", handler);
-    return () => window.removeEventListener("mousemove", handler);
-  }, []);
-
-  const validate = () => {
-    const newErrors = { name: "", email: "", message: "" };
-    let valid = true;
-    if (!form.name.trim()) { newErrors.name = "Name is required."; valid = false; }
-    if (!form.email.trim()) { newErrors.email = "Email is required."; valid = false; }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) { newErrors.email = "Enter a valid email."; valid = false; }
-    if (!form.message.trim()) { newErrors.message = "Message cannot be empty."; valid = false; }
-    else if (form.message.trim().length < 10) { newErrors.message = "Message is too short (min 10 chars)."; valid = false; }
-    setErrors(newErrors);
-    return valid;
-  };
-
-  const handleChange = (e) => {
-    const { id, value } = e.target;
-    setForm((prev) => ({ ...prev, [id]: value }));
-    if (errors[id]) setErrors((prev) => ({ ...prev, [id]: "" }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setStatus("loading");
-    const templateParams = {
-      from_name: form.name,
-      from_email: form.email,
-      message: form.message,
-      time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-      github_id: form.github || "Not provided",
-      meeting_link: form.meeting || "Not provided",
-    };
-    try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY);
-      setStatus("success");
-      setForm(INITIAL_FORM);
-      setTimeout(() => setStatus("idle"), 5000);
-    } catch (err) {
-      console.error("EmailJS error:", err);
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
-    }
-  };
-
-  return (
-    <>
-      <Helmet>
-        <title>Connect | Nevin Bali – Full Stack & GenAI Engineer</title>
-        <meta name="description" content="Find Nevin Bali on GitHub, LinkedIn, LeetCode, HackerRank, and the devdocxai writing series, or send a direct message." />
-      </Helmet>
-
-      <section className="relative w-full py-24 px-4 md:px-8 lg:px-2 bg-transparent min-h-[800px]">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-16 left-8 w-72 h-72 rounded-full bg-primary/5 blur-3xl" />
-          <div className="absolute bottom-16 right-8 w-96 h-96 rounded-full bg-accent/5 blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-secondary/5 blur-3xl" />
-        </div>
-
-        <div className="container mx-auto max-w-5xl relative z-10">
-          {/* Header */}
-          <div className="mb-12">
-            <p className="text-xs font-semibold tracking-[0.25em] uppercase text-base-content/50 mb-3">Find me anywhere</p>
-            <h2 className="text-5xl md:text-6xl font-bold text-base-content leading-none tracking-tight">
-              Let&apos;s{" "}
-              <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">Connect</span>
-            </h2>
-            <div className="mt-6 h-px bg-gradient-to-r from-primary/50 via-accent/30 to-transparent" />
-          </div>
-
-          {/* One big "find me anywhere" card, all profiles as glimpse tiles */}
-          <div className="relative rounded-2xl border border-base-content/10 overflow-hidden mb-10">
-            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-secondary/50 to-transparent" />
-            <div className="p-6 md:p-10 bg-base-200/40 backdrop-blur-xl">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {PROFILES.map(({ name, tag, handle, glimpse, href, Icon, color }) => (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group relative flex items-start gap-4 p-5 rounded-xl border border-base-content/10 bg-base-300/40 text-base-content/70 transition-all duration-200 hover:-translate-y-1 hover:bg-base-200/60 ${color}`}
-                  >
-                    <span className={`absolute top-3 right-3 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full ${TAG_COLOR[tag]}`}>
-                      {tag}
-                    </span>
-                    <Icon className="text-2xl shrink-0 mt-0.5" />
-                    <span className="flex flex-col leading-tight pr-10">
-                      <span className="text-base font-bold text-base-content">{name}</span>
-                      <span className="text-xs text-base-content/50 mt-0.5">{handle}</span>
-                      <span className="text-xs text-base-content/60 mt-2 group-hover:text-base-content/80">{glimpse}</span>
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-          </div>
-
-          {/* Form card */}
-          <div
-            ref={cardRef}
-            className="relative rounded-2xl border border-base-content/10 overflow-hidden"
-            style={{
-              background: `radial-gradient(ellipse at ${mousePos.x * 100}% ${mousePos.y * 100}%, hsl(var(--p) / 0.07) 0%, hsl(var(--a) / 0.04) 40%, hsl(var(--b2) / 0.95) 70%)`,
-              backdropFilter: "blur(16px)",
-            }}
-          >
-            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-
-            <div className="p-8 md:p-10">
-              {status === "success" && (
-                <div className="mb-6 flex items-center gap-3 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-success text-sm font-medium">
-                  <FaCheckCircle className="shrink-0 text-lg" />
-                  Message sent! I&apos;ll get back to you soon.
-                </div>
-              )}
-              {status === "error" && (
-                <div className="mb-6 flex items-center gap-3 rounded-xl border border-error/30 bg-error/10 px-4 py-3 text-error text-sm font-medium">
-                  <FaTimesCircle className="shrink-0 text-lg" />
-                  Something went wrong. Please try again or email me directly.
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} noValidate>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <Field id="name" label="Your Name" type="text" icon={<FaUser />} value={form.name} onChange={handleChange} error={errors.name} required />
-                  <Field id="email" label="Your Email" type="email" icon={<FaEnvelopeOpenText />} value={form.email} onChange={handleChange} error={errors.email} required />
-                  <div className="md:col-span-2">
-                    <Field id="message" label="Your Message" type="textarea" value={form.message} onChange={handleChange} error={errors.message} required rows={5} />
-                  </div>
-                  <Field id="github" label="GitHub ID (optional)" type="text" icon={<FaGithubAlt />} value={form.github} onChange={handleChange} />
-                  <Field id="meeting" label="Meeting Link (optional)" type="url" icon={<FaLink />} value={form.meeting} onChange={handleChange} />
-
-                  <div className="md:col-span-2 mt-2">
-                    <button
-                      type="submit"
-                      disabled={status === "loading"}
-                      className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-primary via-accent to-secondary py-4 font-semibold text-primary-content text-sm tracking-wide transition-all duration-300 hover:opacity-90 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100"
-                    >
-                      <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
-                      <span className="relative flex items-center justify-center gap-2.5">
-                        {status === "loading" ? (
-                          <>
-                            <svg className="animate-spin h-4 w-4 text-primary-content" viewBox="0 0 24 24" fill="none">
-                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                            </svg>
-                            Sending…
-                          </>
-                        ) : (
-                          <>
-                            <FaPaperPlane className="text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-                            Send Message
-                          </>
-                        )}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
-
-            <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
-          </div>
-        </div>
-      </section>
-    </>
-  );
+function validateField(id, value) {
+  const v = value.trim();
+  if (id === "name" && !v) return "Add your name so I know who is writing.";
+  if (id === "email") {
+    if (!v) return "Add an email so I can reply.";
+    if (!EMAIL_RE.test(v)) return "That email looks incomplete. Check for a missing @ or domain.";
+  }
+  if (id === "message") {
+    if (!v) return "Add a short message about the role or project.";
+    if (v.length < 10) return "Add a little more detail, at least 10 characters.";
+  }
+  return "";
 }
 
-function Field({ id, label, type = "text", icon, value, onChange, error, required, rows = 5 }) {
-  const baseInput =
-    "peer w-full rounded-xl border bg-base-200/60 text-base-content text-sm transition-all duration-200 placeholder-transparent focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 " +
-    (error ? "border-error/60 focus:ring-error/40" : "border-base-content/10 hover:border-base-content/20");
-
+function Field({ id, label, hint, type = "text", value, error, onChange, onBlur, required, textarea }) {
+  const base =
+    "body-6 w-full rounded-xl border bg-base-100 px-3 py-3 text-base-content placeholder:text-base-content/30 transition-colors duration-300 focus:outline-none " +
+    (error ? "border-error" : "hairline focus:border-primary");
   return (
-    <div className="relative">
-      {type === "textarea" ? (
-        <textarea id={id} rows={rows} placeholder=" " value={value} onChange={onChange} className={`${baseInput} py-4 px-4 resize-none`} />
-      ) : (
-        <input type={type} id={id} placeholder=" " value={value} onChange={onChange} className={`${baseInput} py-4 ${icon ? "pl-11 pr-4" : "px-4"}`} />
-      )}
-      <label
-        htmlFor={id}
-        className={`absolute text-sm transition-all duration-200 select-none pointer-events-none text-base-content/60
-          ${type === "textarea" ? "left-4" : icon ? "left-11" : "left-4"}
-          top-4 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-base-content/50
-          peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-primary
-          peer-not-placeholder-shown:top-1.5 peer-not-placeholder-shown:text-[10px] peer-not-placeholder-shown:text-base-content/60`}
-      >
-        {label}{required && <span className="text-accent ml-0.5">*</span>}
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="title-4 text-base-content">
+        {label}
+        {!required && <span className="caption-5 ml-2 text-base-content/40">optional</span>}
       </label>
-      {icon && type !== "textarea" && <span className="absolute left-4 top-4 text-base-content/50 text-sm pointer-events-none">{icon}</span>}
+      {textarea ? (
+        <textarea
+          id={id}
+          rows={5}
+          value={value}
+          onChange={onChange}
+          onBlur={onBlur}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={`${base} resize-none`}
+        />
+      ) : (
+        <input
+          id={id}
+          type={type}
+          value={value}
+          onChange={onChange}
+          onBlur={onBlur}
+          placeholder={hint}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-error` : undefined}
+          autoComplete={id === "email" ? "email" : id === "name" ? "name" : "off"}
+          className={base}
+        />
+      )}
       {error && (
-        <p className="mt-1.5 text-xs text-error flex items-center gap-1">
-          <FaTimesCircle className="text-[10px]" />
+        <p id={`${id}-error`} className="caption-2 flex items-center gap-1 text-error">
+          <WarningCircle size={14} weight="bold" />
           {error}
         </p>
       )}
     </div>
+  );
+}
+
+export default function Connect() {
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle");
+  const [sentTo, setSentTo] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const onChange = (e) => {
+    const { id, value } = e.target;
+    setForm((f) => ({ ...f, [id]: value }));
+    // Clear an error as soon as the field becomes valid.
+    if (errors[id] && !validateField(id, value)) setErrors((er) => ({ ...er, [id]: "" }));
+  };
+
+  // Validate on blur, not on every keystroke.
+  const onBlur = (e) => {
+    const { id, value } = e.target;
+    setErrors((er) => ({ ...er, [id]: validateField(id, value) }));
+  };
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    const next = {
+      name: validateField("name", form.name),
+      email: validateField("email", form.email),
+      message: validateField("message", form.message),
+    };
+    setErrors(next);
+    const firstInvalid = Object.keys(next).find((k) => next[k]);
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+          time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+          github_id: form.github || "Not provided",
+          meeting_link: form.meeting || "Not provided",
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      setSentTo(form.email);
+      setForm(EMPTY);
+      setStatus("sent");
+    } catch (err) {
+      console.error("EmailJS error:", err);
+      setStatus("error");
+    }
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  return (
+    <Section
+      id="contact"
+      strong="Let's"
+      light="talk"
+      index={11}
+      shape="ico"
+      intro="Building an AI product or hiring for one? Tell me about the role or the problem. I read every message myself."
+    >
+      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <Reveal className="surface p-6 shadow-ember lg:p-8">
+          <AnimatePresence mode="wait">
+            {status === "sent" ? (
+              <motion.div
+                key="sent"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                className="flex min-h-[24rem] flex-col items-start justify-center gap-4"
+                role="status"
+              >
+                <CheckCircle size={40} weight="duotone" className="text-success" />
+                <h3 className="heading-5 text-base-content">Message sent</h3>
+                <p className="body-3 text-base-content/60">I will reply to {sentTo}.</p>
+                <button type="button" onClick={() => setStatus("idle")} className="btn-ghost-ember mt-2">
+                  Write another message
+                </button>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                noValidate
+                onSubmit={onSubmit}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease: EASE }}
+                className="flex flex-col gap-6"
+              >
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <Field id="name" label="Name" value={form.name} error={errors.name} onChange={onChange} onBlur={onBlur} required />
+                  <Field id="email" label="Email" type="email" hint="you@company.com" value={form.email} error={errors.email} onChange={onChange} onBlur={onBlur} required />
+                </div>
+                <Field id="message" label="Message" textarea value={form.message} error={errors.message} onChange={onChange} onBlur={onBlur} required />
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <Field id="github" label="GitHub username" value={form.github} onChange={onChange} />
+                  <Field id="meeting" label="Meeting link" type="url" hint="cal.com/you" value={form.meeting} onChange={onChange} />
+                </div>
+
+                {status === "error" && (
+                  <p role="alert" className="body-6 flex items-start gap-2 rounded-xl border border-error/40 bg-error/10 p-3 text-base-content">
+                    <WarningCircle size={18} weight="bold" className="mt-0.5 shrink-0 text-error" />
+                    The message did not send. Try again, or email {EMAIL} directly.
+                  </p>
+                )}
+
+                <button type="submit" disabled={status === "sending"} className="btn-primary-ember self-start disabled:cursor-wait disabled:opacity-70">
+                  {status === "sending" ? (
+                    <>
+                      <CircleNotch size={18} weight="bold" className="animate-spin" />
+                      Sending
+                    </>
+                  ) : (
+                    <>
+                      Start a conversation
+                      <PaperPlaneTilt size={18} weight="bold" />
+                    </>
+                  )}
+                </button>
+              </motion.form>
+            )}
+          </AnimatePresence>
+        </Reveal>
+
+        <Reveal delay={0.08} className="flex flex-col gap-6">
+          <div className="surface p-6">
+            <p className="title-4 text-base-content/60">Email</p>
+            <div className="mt-2 flex items-center justify-between gap-3">
+              <a href={`mailto:${EMAIL}`} className="title-2 break-all text-base-content hover:text-primary">
+                {EMAIL}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-base-300 text-base-content/70 transition-colors duration-300 hover:text-base-content active:scale-[0.98]"
+              >
+                {copied ? <Check size={16} weight="bold" className="text-success" /> : <Copy size={16} />}
+              </button>
+            </div>
+            <p className="caption-5 mt-2 h-4 text-success" aria-live="polite">{copied ? "Copied to clipboard" : ""}</p>
+          </div>
+
+          <div className="surface p-2">
+            <p className="title-4 px-4 pb-2 pt-4 text-base-content/60">Elsewhere</p>
+            <ul>
+              {PROFILES.map(({ name, handle, href, Icon }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 rounded-lg px-4 py-3 transition-colors duration-300 hover:bg-base-300"
+                  >
+                    <Icon size={16} className="text-base-content/60 group-hover:text-primary" aria-hidden />
+                    <span className="body-5 text-base-content">{name}</span>
+                    <span className="caption-5 ml-auto truncate text-base-content/40">{handle}</span>
+                    <ArrowUpRight size={14} className="text-base-content/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost-ember">
+            Read my resume
+            <ArrowUpRight size={16} weight="bold" />
+          </a>
+        </Reveal>
+      </div>
+    </Section>
   );
 }

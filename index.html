@@ -1,11 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="ember-dark">
   <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <link rel="icon" type="image/svg+xml" href="./src/assets/NevinLogo.svg" />
-  <title>Nevin Bali</title>
-</head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#131209" />
+    <title>Nevin Bali · AI engineer who ships to production</title>
+    <meta
+      name="description"
+      content="Nevin Bali, AI engineer in New Delhi. Agentic LangGraph systems, Next.js and FastAPI products on AWS, and growth lead for the 150K+ Geek Room community."
+    />
+    <meta name="author" content="Nevin Bali" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://nevinbali.me/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Nevin Bali" />
+    <meta property="og:url" content="https://nevinbali.me/" />
+    <meta property="og:title" content="Nevin Bali · AI engineer who ships to production" />
+    <meta
+      property="og:description"
+      content="Agentic LangGraph systems, Next.js and FastAPI products on AWS, and growth lead for the 150K+ Geek Room community."
+    />
+    <meta property="og:image" content="https://nevinbali.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nevin Bali, AI engineer who ships to production" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="profile:first_name" content="Nevin" />
+    <meta property="profile:last_name" content="Bali" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nevvv_devvv" />
+    <meta name="twitter:creator" content="@nevvv_devvv" />
+    <meta name="twitter:title" content="Nevin Bali · AI engineer who ships to production" />
+    <meta
+      name="twitter:description"
+      content="Agentic LangGraph systems, Next.js and FastAPI products on AWS, and growth lead for the 150K+ Geek Room community."
+    />
+    <meta name="twitter:image" content="https://nevinbali.me/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://nevinbali.me/#website",
+            "url": "https://nevinbali.me/",
+            "name": "Nevin Bali",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://nevinbali.me/#profile",
+            "url": "https://nevinbali.me/",
+            "name": "Nevin Bali · AI engineer who ships to production",
+            "isPartOf": { "@id": "https://nevinbali.me/#website" },
+            "breadcrumb": { "@id": "https://nevinbali.me/#breadcrumbs" },
+            "mainEntity": { "@id": "https://nevinbali.me/#person" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://nevinbali.me/#geekroom",
+            "name": "Geek Room",
+            "url": "https://www.geekroom.co.in/",
+            "description": "A 150K+ builder community that runs hackathons, hiring challenges and global build challenges.",
+            "sameAs": ["https://www.geekroom.co.in/"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://nevinbali.me/#breadcrumbs",
+            "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nevinbali.me/" }]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://nevinbali.me/#person",
+            "name": "Nevin Bali",
+            "url": "https://nevinbali.me/",
+            "image": "https://nevinbali.me/og-image.png",
+            "jobTitle": ["AI engineer", "Growth and operations lead, Geek Room"],
+            "description": "AI engineer building agentic LangGraph systems, Next.js and FastAPI products on AWS. Growth and operations lead at Geek Room, a 150K+ builder community.",
+            "email": "mailto:nevinbali10@gmail.com",
+            "address": { "@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Maharaja Surajmal Institute of Technology" },
+            "worksFor": { "@id": "https://nevinbali.me/#geekroom" },
+            "knowsAbout": ["LangGraph", "Agentic AI", "Generative AI", "Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker", "AWS ECS", "CI/CD", "Developer community growth"],
+            "sameAs": [
+              "https://github.com/Nevin100",
+              "https://www.linkedin.com/in/nevinbali1012/",
+              "https://x.com/nevvv_devvv",
+              "https://www.instagram.com/nevvv_devvvv/",
+              "https://dev.to/nevin100",
+              "https://nevinbali.hashnode.dev/",
+              "https://leetcode.com/u/Nevin_100/",
+              "https://www.npmjs.com/package/dep-inspector-cli"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      // Apply the saved theme before first paint so there is no flash.
+      try {
+        var t = localStorage.getItem("nevin-portfolio-theme");
+        if (t === "ember-dark" || t === "ember-light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    </script>
+  </head>
 
   <body>
     <div id="root"></div>

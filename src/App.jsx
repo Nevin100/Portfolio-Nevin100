@@ -1,60 +1,74 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useEffect, useState, lazy, Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 
 import Navbar from "./components/Navbar.jsx";
-import Loader from "./utils/Loader.jsx";
+import ConsentBanner from "./components/ConsentBanner.jsx";
+import ScrollProgress from "./components/ui/ScrollProgress.jsx";
+import Home from "./pages/Home.jsx";
 import useThemeStore from "./store/useThemeStore.js";
 
-const Hero = lazy(() => import("./components/Hero.jsx"));
-const About = lazy(() => import("./components/About.jsx"));
-const Technologies = lazy(() => import("./components/Technologies.jsx"));
-const Experience = lazy(() => import("./components/Experience.jsx"));
-const Projects = lazy(() => import("./components/Projects.jsx"));
-const Community = lazy(() => import("./components/Community.jsx"));
-const Connect = lazy(() => import("./components/Connect.jsx"));
+// Small pages, imported directly so the build prerender can render them.
+import NotFound from "./pages/NotFound.jsx";
+import Privacy from "./pages/Privacy.jsx";
+
+// Old standalone pages now live as sections of the single home page.
+// Each legacy path renders Home and scrolls to its section, so no links break.
+const SECTION_ROUTES = {
+  "/about": "about",
+  "/technologies": "stack",
+  "/stack": "stack",
+  "/experience": "experience",
+  "/leadership": "leadership",
+  "/faq": "faq",
+  "/community": "geekroom",
+  "/geekroom": "geekroom",
+  "/geek-room": "geekroom",
+  "/growth": "growth",
+  "/writing": "growth",
+  "/activities": "geekroom",
+  "/projects": "work",
+  "/work": "work",
+  "/connect": "contact",
+  "/contacts": "contact",
+  "/contact": "contact",
+};
 
 const App = () => {
-  const { theme } = useThemeStore();
-  const [showLoader, setShowLoader] = useState(true);
+  const theme = useThemeStore((s) => s.theme);
 
   useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      setShowLoader(false);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   return (
-    <Router>
-      {showLoader && <Loader />}
-
-      <div   data-theme={theme} className="text-neutral-300 overflow-x-hidden antialiased scroll-smooth min-h-screen">
-        <div className="fixed top-0 -z-10 h-full w-full">
-          <div className="absolute inset-0 bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
-        </div>
-
-        <div className="container mx-auto p-6 sm:p-8 min-h-screen">
-          <Navbar />
-
-          <Suspense fallback={null}>
-            <Routes>
-              <Route path="/" element={<Hero />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/technologies" element={<Technologies />} />
-              <Route path="/experience" element={<Experience />} />
-              <Route path="/community" element={<Community />} />
-              {/* kept for old bookmarks/links */}
-              <Route path="/activities" element={<Community />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/connect" element={<Connect />} />
-              {/* kept for old bookmarks/links */}
-              <Route path="/contacts" element={<Connect />} />
-              <Route path="*" element={<Hero />} />
-            </Routes>
-          </Suspense>
-        </div>
-      </div>
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <>
+        <a
+          href="#main"
+          className="button-sm sr-only z-[200] rounded-xl bg-primary px-3 py-2 text-primary-content focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <ScrollProgress />
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {Object.entries(SECTION_ROUTES).map(([path, id]) => (
+            <Route key={path} path={path} element={<Home section={id} />} />
+          ))}
+          <Route
+            path="/privacy"
+            element={<Privacy />}
+          />
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
+        </Routes>
+        <ConsentBanner />
+      </>
+    </MotionConfig>
   );
 };
 

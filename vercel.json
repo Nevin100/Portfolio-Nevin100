@@ -1,0 +1,97 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/technologies",
+      "destination": "/#stack",
+      "permanent": true
+    },
+    {
+      "source": "/stack",
+      "destination": "/#stack",
+      "permanent": true
+    },
+    {
+      "source": "/experience",
+      "destination": "/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/leadership",
+      "destination": "/#leadership",
+      "permanent": true
+    },
+    {
+      "source": "/community",
+      "destination": "/#geekroom",
+      "permanent": true
+    },
+    {
+      "source": "/geekroom",
+      "destination": "/#geekroom",
+      "permanent": true
+    },
+    {
+      "source": "/geek-room",
+      "destination": "/#geekroom",
+      "permanent": true
+    },
+    {
+      "source": "/growth",
+      "destination": "/#growth",
+      "permanent": true
+    },
+    {
+      "source": "/writing",
+      "destination": "/#growth",
+      "permanent": true
+    },
+    {
+      "source": "/activities",
+      "destination": "/#geekroom",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/connect",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contacts",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/#faq",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|.*\\.).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

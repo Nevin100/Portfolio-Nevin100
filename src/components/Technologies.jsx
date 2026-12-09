@@ -1,195 +1,120 @@
-/* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import { motion } from "framer-motion";
-import { Helmet } from "react-helmet-async";
-
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  SiJavascript, SiTypescript, SiPython, SiCplusplus, SiHtml5, SiCss3,
-  SiReact, SiNextdotjs, SiRedux, SiTailwindcss, SiFramer,
-  SiNodedotjs, SiExpress, SiFastapi, SiSocketdotio,
-  SiMongodb, SiPostgresql, SiPrisma, SiMysql, SiFirebase,
-  SiDocker, SiGit, SiGithub, SiRabbitmq,
-  SiAmazonaws, SiVercel, SiGoogle,
+  SiJavascript, SiTypescript, SiPython, SiCplusplus, SiReact, SiNextdotjs, SiRedux,
+  SiTailwindcss, SiFramer, SiNodedotjs, SiExpress, SiFastapi, SiSocketdotio, SiMongodb,
+  SiPostgresql, SiPrisma, SiMysql, SiFirebase, SiDocker, SiGit, SiGithubactions, SiRabbitmq,
+  SiAmazonaws, SiVercel, SiRender, SiRedis, SiLinux, SiNginx, SiCloudflare,
+  SiSqlite, SiGoogle, SiOpenjdk,
 } from "react-icons/si";
-import { FaJava } from "react-icons/fa";
-import { HiOutlineCodeBracketSquare } from "react-icons/hi2";
+import { Sparkle } from "@phosphor-icons/react";
 
-// Per-section accent colors kept as hex — these are deliberate category-differentiation
-// colors (Languages/Frontend/Backend/etc), not theme accents. Mapping them to daisyUI
-// primary/secondary/accent would collapse all 7 sections into 2-3 repeated colors and
-// lose the visual distinction that's the whole point of this design.
-const defaultSections = [
+import Section from "./ui/Section";
+import { staggerChild, staggerParent } from "../lib/motion";
+
+// Brand logos come from Simple Icons, since Phosphor has no technology logos.
+// Interface icons elsewhere use Phosphor.
+const GROUPS = [
   {
-    key: "languages",
-    title: "Languages",
-    accent: "#f5a623",
-    items: ["C", "C++", "Python", "JavaScript", "TypeScript", "Java"],
+    title: "AI and LLM systems",
+    lead: true,
+    note: "What I build most right now",
+    items: [
+      ["LangGraph"], ["LangChain"], ["Groq"], ["Qdrant"], ["RAG"],
+      ["LangSmith"], ["MCP"], ["Tavily"], ["sentence transformers"], ["Human in the loop review"],
+    ],
   },
   {
-    key: "frontend",
     title: "Frontend",
-    accent: "#a855f7",
-    items: ["React.js", "Next.js", "Tailwind CSS", "Redux", "Framer Motion"],
+    items: [["Next.js", SiNextdotjs], ["React", SiReact], ["TypeScript", SiTypescript], ["Tailwind CSS", SiTailwindcss], ["Redux Toolkit", SiRedux], ["Framer Motion", SiFramer]],
   },
   {
-    key: "backend",
     title: "Backend",
-    accent: "#38bdf8",
-    items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "Socket.IO", "Microservices"],
+    items: [["FastAPI", SiFastapi], ["Node.js", SiNodedotjs], ["Express", SiExpress], ["Socket.IO", SiSocketdotio], ["REST APIs"], ["Microservices"]],
   },
   {
-    key: "databases",
-    title: "Databases & ORMs",
-    accent: "#34d399",
-    items: ["MongoDB", "PostgreSQL", "MySQL", "SQLite", "Firebase", "Prisma", "Upstash (Redis)"],
+    title: "Data",
+    items: [["PostgreSQL", SiPostgresql], ["MongoDB", SiMongodb], ["Redis", SiRedis], ["MySQL", SiMysql], ["SQLite", SiSqlite], ["Prisma", SiPrisma], ["Firebase", SiFirebase]],
   },
   {
-    key: "devops",
-    title: "DevOps",
-    accent: "#fb923c",
-    items: ["Git", "Docker", "GitHub Actions (CI/CD)", "Linux", "Shell Scripting", "Nginx", "RabbitMQ"],
+    title: "DevOps and cloud",
+    items: [
+      ["AWS ECS Fargate", SiAmazonaws], ["ECR, ALB, Lambda, S3, RDS", SiAmazonaws], ["Docker", SiDocker],
+      ["GitHub Actions", SiGithubactions], ["Cloudflare", SiCloudflare], ["Nginx", SiNginx], ["Linux", SiLinux],
+      ["RabbitMQ", SiRabbitmq], ["Vercel", SiVercel], ["Render", SiRender], ["Git", SiGit],
+    ],
   },
   {
-    key: "cloud",
-    title: "Cloud",
-    accent: "#22d3ee",
-    items: ["AWS EC2", "AWS S3", "AWS ECR / ECS", "AWS RDS", "AWS DynamoDB", "AWS Lambda", "Vercel", "Render"],
+    title: "Languages",
+    items: [["Python", SiPython], ["TypeScript", SiTypescript], ["JavaScript", SiJavascript], ["C++", SiCplusplus], ["Java", SiOpenjdk], ["C"]],
   },
   {
-    key: "auth",
-    title: "Auth & Security",
-    accent: "#fb7185",
-    items: ["JWT Auth", "NextAuth.js", "Google OAuth", "Bcrypt.js", "Cookie Sessions"],
+    title: "Auth and security",
+    items: [["JWT"], ["NextAuth.js"], ["Google OAuth", SiGoogle], ["bcrypt"], ["Secure cookie sessions"], ["AWS Secrets Manager", SiAmazonaws]],
   },
 ];
 
-const iconMap = {
-  "c++": SiCplusplus, python: SiPython, javascript: SiJavascript,
-  typescript: SiTypescript, java: FaJava, html: SiHtml5, css: SiCss3,
-
-  react: SiReact, next: SiNextdotjs, tailwind: SiTailwindcss, redux: SiRedux,
-  framer: SiFramer,
-
-  node: SiNodedotjs, express: SiExpress, fastapi: SiFastapi,
-  "socket.io": SiSocketdotio,
-
-  mongodb: SiMongodb, postgresql: SiPostgresql, mysql: SiMysql,
-  firebase: SiFirebase, prisma: SiPrisma,
-
-  git: SiGit, docker: SiDocker, "github actions": SiGithub, rabbitmq: SiRabbitmq,
-
-  aws: SiAmazonaws, vercel: SiVercel,
-
-  "google oauth": SiGoogle, oauth: SiGoogle,
-};
-
-const getIcon = (techName) => {
-  const key = techName.toLowerCase().trim();
-  if (iconMap[key]) return iconMap[key];
-  const found = Object.keys(iconMap).find((k) => key.includes(k));
-  return found ? iconMap[found] : HiOutlineCodeBracketSquare;
-};
-
-export default function Technologies({ sections }) {
-  const data = sections || defaultSections;
-
+function Item({ name, Icon, lead }) {
   return (
-    <>
-      <Helmet>
-        <title>Technologies & Skills | Nevin Bali</title>
-      </Helmet>
+    <li
+      className={`body-5 inline-flex items-center gap-2 rounded-lg border px-3 py-2 transition-colors duration-300 hairline ${
+        lead
+          ? "bg-primary/10 text-base-content hover:bg-primary/20"
+          : "bg-base-300 text-base-content/80 hover:text-base-content"
+      }`}
+    >
+      {Icon ? (
+        <Icon size={14} className={lead ? "text-primary" : "text-base-content/60"} aria-hidden />
+      ) : (
+        <span className={`h-1 w-1 rounded-full ${lead ? "bg-primary" : "bg-base-content/40"}`} aria-hidden />
+      )}
+      {name}
+    </li>
+  );
+}
 
-      <section className="relative py-24 px-6 md:px-12 lg:px-24 bg-base-100 overflow-hidden">
-        {/* Ambient background gradients */}
-        <div className="absolute top-[-10%] left-[-5%] w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-[-10%] right-[-5%] w-[500px] h-[500px] bg-secondary/10 blur-[120px] rounded-full pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          {/* Header */}
-          <div className="text-center mb-6">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-5xl md:text-7xl font-black tracking-tighter text-base-content mb-6"
-            >
-              TECH <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">STACK</span>
-            </motion.h2>
-            <div className="h-1.5 w-24 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center text-base-content/60 max-w-2xl mx-auto mb-20 text-sm md:text-base"
+export default function Technologies() {
+  const reduce = useReducedMotion();
+  return (
+    <Section
+      id="stack"
+      strong="The"
+      light="stack"
+      index={8}
+      shape="layers"
+      intro="The tools behind the work above. Every item here shows up in a project or job on this page."
+    >
+      <motion.div
+        variants={staggerParent(0.06)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+        className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+      >
+        {GROUPS.map((g) => (
+          <motion.section
+            key={g.title}
+            variants={staggerChild(reduce)}
+            aria-label={g.title}
+            className={`surface flex flex-col gap-4 p-6 ${g.lead ? "shadow-ember md:col-span-2 lg:col-span-3" : ""}`}
           >
-            Full-stack SDE building with Next.js, Node.js, PostgreSQL and Docker —
-            shipping production Microservices in Node.js, DevOps pipelines and AI-integrated backends.
-          </motion.p>
-
-          {/* Skills grid */}
-          <style>{`
-            .tech-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-          `}</style>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {data.map((section, i) => (
-              <motion.div
-                key={section.key || i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="tech-card group flex flex-col p-8 rounded-[2rem] bg-base-200/30 border border-base-content/10 backdrop-blur-xl hover:bg-base-200/50 transition-all duration-500 shadow-2xl"
-                style={{ "--accent": section.accent }}
-              >
-                {/* Section title */}
-                <h3 className="text-xl font-bold text-base-content mb-8 flex items-center gap-3">
-                  <span
-                    className="w-1.5 h-6 rounded-full"
-                    style={{ backgroundColor: section.accent }}
-                  />
-                  {section.title}
-                </h3>
-
-                {/* Tech items */}
-                <div className="flex flex-wrap gap-3">
-                  {section.items.map((tech, idx) => {
-                    const Icon = getIcon(tech);
-                    return (
-                      <motion.div
-                        key={idx}
-                        whileHover={{ y: -4, scale: 1.05 }}
-                        className="flex items-center gap-3 px-4 py-2.5 bg-base-300/40 border border-base-content/10 rounded-2xl text-base-content/80 hover:text-base-content hover:bg-base-300/70 transition-all cursor-default"
-                      >
-                        <Icon
-                          className="text-xl transition-colors"
-                          style={{ color: section.accent }}
-                        />
-                        <span className="text-sm md:text-base font-semibold tracking-tight">{tech}</span>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Footer note */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="mt-24 text-center"
-          >
-            <p className="text-base-content/50 text-sm md:text-base font-medium max-w-2xl mx-auto border-t border-base-content/10 pt-8">
-              Currently deep-diving into <span className="text-orange-400">DevOps pipelines</span>,{" "}
-              <span className="text-sky-400">cloud architectures on AWS</span>, and{" "}
-              <span className="text-pink-400">Node.js microservices</span> for scalable, production-grade systems.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-    </>
+            <div className="flex items-center justify-between gap-3">
+              <h3 className={`title-2 ${g.lead ? "text-base-content" : "text-base-content/90"}`}>{g.title}</h3>
+              {g.note && (
+                <span className="caption-4 inline-flex items-center gap-1 text-primary">
+                  <Sparkle size={14} weight="fill" />
+                  {g.note}
+                </span>
+              )}
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {g.items.map(([name, Icon]) => (
+                <Item key={name} name={name} Icon={Icon} lead={g.lead} />
+              ))}
+            </ul>
+          </motion.section>
+        ))}
+      </motion.div>
+    </Section>
   );
 }

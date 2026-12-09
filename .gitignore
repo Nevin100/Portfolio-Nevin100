@@ -26,3 +26,9 @@ dist-ssr
 # Environment variables
 .env
 README_DETAILED.md
+# Private source material for portfolio content (resume, profile exports)
+_sources/
+CLAUDE.md
+
+# Local Claude Code setup (project skill, dev server config). Kept on this machine only.
+.claude/
