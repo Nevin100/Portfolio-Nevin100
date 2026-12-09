@@ -19,7 +19,7 @@ import {
 
 import ThemeSwitcher from "./ThemeSwitcher";
 import useActiveSection from "../store/useActiveSection";
-import { NAV_ITEMS, RESUME_URL, scrollToSection } from "../lib/site";
+import { NAV_ITEMS, RESUME_URL, isHomePath, scrollToSection } from "../lib/site";
 import { EASE } from "../lib/motion";
 
 // Menu toggle: two lines that rotate into an X instead of swapping icons (B7).
@@ -69,7 +69,7 @@ function NavShell({ radius }) {
   );
 }
 
-/** Wide screens, on the home page, once the run is behind you. */
+/** Wide screens, on any home route (/ or /work and friends), once the run is behind you. */
 function useRailMode(active, pathname) {
   const [wide, setWide] = useState(false);
   useEffect(() => {
@@ -79,7 +79,7 @@ function useRailMode(active, pathname) {
     mq.addEventListener("change", set);
     return () => mq.removeEventListener("change", set);
   }, []);
-  return wide && pathname === "/" && active !== "top";
+  return wide && isHomePath(pathname) && active !== "top";
 }
 
 function RailTip({ children }) {

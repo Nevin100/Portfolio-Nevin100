@@ -7,32 +7,11 @@ import ConsentBanner from "./components/ConsentBanner.jsx";
 import ScrollProgress from "./components/ui/ScrollProgress.jsx";
 import Home from "./pages/Home.jsx";
 import useThemeStore from "./store/useThemeStore.js";
+import { SECTION_ROUTES } from "./lib/site.js";
 
 // Small pages, imported directly so the build prerender can render them.
 import NotFound from "./pages/NotFound.jsx";
 import Privacy from "./pages/Privacy.jsx";
-
-// Old standalone pages now live as sections of the single home page.
-// Each legacy path renders Home and scrolls to its section, so no links break.
-const SECTION_ROUTES = {
-  "/about": "about",
-  "/technologies": "stack",
-  "/stack": "stack",
-  "/experience": "experience",
-  "/leadership": "leadership",
-  "/faq": "faq",
-  "/community": "geekroom",
-  "/geekroom": "geekroom",
-  "/geek-room": "geekroom",
-  "/growth": "growth",
-  "/writing": "growth",
-  "/activities": "geekroom",
-  "/projects": "work",
-  "/work": "work",
-  "/connect": "contact",
-  "/contacts": "contact",
-  "/contact": "contact",
-};
 
 const App = () => {
   const theme = useThemeStore((s) => s.theme);

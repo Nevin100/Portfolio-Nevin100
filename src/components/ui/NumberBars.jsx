@@ -5,7 +5,7 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import CountUp from "./CountUp";
 import { EASE } from "../../lib/motion";
 
-const VIEW = { once: true, margin: "0px 0px -10% 0px" };
+const VIEW = { once: true, amount: 0, margin: "0px 0px -5% 0px" };
 
 /**
  * "150K+" -> { shown: "150,000", plus: true, n: 150000 }. Whole thousands are
@@ -53,16 +53,24 @@ export default function NumberBars({ rows, className = "" }) {
                 {r.plus && <span className="text-primary">+</span>}
               </p>
             </div>
-            <div className="h-3 overflow-hidden rounded-full bg-base-content/10" aria-hidden="true">
+            {/* The track is what gets observed: a fill at scaleX(0) has no area,
+                so watching the fill itself can miss the trigger. */}
+            <motion.div
+              className="h-3 overflow-hidden rounded-full bg-base-content/10"
+              aria-hidden="true"
+              initial={reduce ? "show" : "hidden"}
+              whileInView="show"
+              viewport={VIEW}
+            >
               <motion.div
                 className="h-full rounded-full bg-primary"
                 style={{ width: `${frac * 100}%`, originX: 0 }}
-                initial={{ scaleX: reduce ? 1 : 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={VIEW}
-                transition={{ duration: 1.2, ease: EASE, delay: reduce ? 0 : 0.1 + (i % 4) * 0.05 }}
+                variants={{
+                  hidden: { scaleX: 0 },
+                  show: { scaleX: 1, transition: { duration: 1.2, ease: EASE, delay: reduce ? 0 : 0.1 + (i % 4) * 0.05 } },
+                }}
               />
-            </div>
+            </motion.div>
           </li>
         );
       })}

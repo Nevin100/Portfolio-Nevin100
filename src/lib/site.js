@@ -25,6 +25,31 @@ export const NAV_ITEMS = [
   { label: "Contact", id: "contact", path: "/contact" },
 ];
 
+// Old standalone pages now live as sections of the single home page.
+// Each legacy path renders Home and scrolls to its section, so no links break.
+export const SECTION_ROUTES = {
+  "/about": "about",
+  "/technologies": "stack",
+  "/stack": "stack",
+  "/experience": "experience",
+  "/leadership": "leadership",
+  "/faq": "faq",
+  "/community": "geekroom",
+  "/geekroom": "geekroom",
+  "/geek-room": "geekroom",
+  "/growth": "growth",
+  "/writing": "growth",
+  "/activities": "geekroom",
+  "/projects": "work",
+  "/work": "work",
+  "/connect": "contact",
+  "/contacts": "contact",
+  "/contact": "contact",
+};
+
+/** True on any route that renders the home page. */
+export const isHomePath = (pathname) => pathname === "/" || pathname in SECTION_ROUTES;
+
 /** Smoothly scroll to a home page section, accounting for the floating nav. */
 export function scrollToSection(id, behavior = "smooth") {
   if (id === "top") {
