@@ -31,7 +31,7 @@ export const FAQS = [
   },
   {
     q: "Can I see your code?",
-    a: "Yes. Almost every project on this page links to a public GitHub repository, and dep-inspector-cli is published on npm, where it did 799 downloads last week.",
+    a: "Yes. Almost every project on this page links to a public GitHub repository, and dep-inspector-cli is published on npm, where it passed 900 downloads in the last 30 days.",
   },
   {
     q: "What do you do at Geek Room?",

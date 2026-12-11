@@ -124,7 +124,7 @@ export const PROJECTS = [
   {
     name: "dep-inspector-cli",
     tagline: "DevOps security scanner on npm",
-    metric: { value: "799", label: "npm downloads last week" },
+    metric: { value: "900+", label: "npm downloads in 30 days" },
     kind: ["DevOps"],
     featured: true,
     image: depInspector,

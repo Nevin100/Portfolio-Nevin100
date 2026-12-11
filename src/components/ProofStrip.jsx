@@ -5,9 +5,9 @@ import CountUp from "./ui/CountUp";
 // Every number has a real source: the npm API, the Geek Room site, LinkedIn.
 const STATS = [
   { value: "150K+", label: "Builders in the Geek Room community I run growth for" },
-  { value: "799", label: "npm downloads of dep-inspector-cli last week" },
+  { value: "900+", label: "npm downloads of dep-inspector-cli in 30 days" },
   { value: "10+", label: "Hackathons organized, and a 4x finalist myself" },
-  { value: "5,919", label: "LinkedIn followers, built by shipping in public" },
+  { value: "5,922", label: "LinkedIn followers, built by shipping in public" },
 ];
 
 export default function ProofStrip() {

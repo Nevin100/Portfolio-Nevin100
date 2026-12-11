@@ -27,7 +27,7 @@ I build agentic AI systems that run in production, the Next.js and FastAPI produ
 | [ComplyNext](https://comply-next-minor-project.vercel.app) | RBI compliance intelligence for NBFCs: a deterministic NPA rule engine and RAG over live RBI circulars. |
 | [NewsMail](https://newsmail.nevinbali.me/) | AI newsletter platform on AWS ECS Fargate, 99.9% uptime. |
 | [Invoicer](https://invoicer.nevinbali.me/) | Invoicing SaaS with credit based billing, Razorpay and AI business reports. |
-| [dep-inspector-cli](https://www.npmjs.com/package/dep-inspector-cli) | npm security scanner for Node.js and Python projects, 799 downloads last week. |
+| [dep-inspector-cli](https://www.npmjs.com/package/dep-inspector-cli) | npm security scanner for Node.js and Python projects, 900+ downloads in the last 30 days. |
 
 ## Built with
 

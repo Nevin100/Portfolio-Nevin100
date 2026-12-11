@@ -90,7 +90,7 @@ function DownloadDots() {
         <span className="caption-5 font-mono text-base-content/50">Weekly downloads · npm</span>
         <span className="caption-5 flex items-center gap-2 font-mono text-primary">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          live
+          best week
         </span>
       </div>
       <CountUp value={String(last.value)} className="heading-3 metric mt-2 block text-base-content" />
@@ -268,7 +268,7 @@ export default function Growth() {
             n={2}
             Icon={Package}
             title="Shipping people install"
-            body={`dep-inspector-cli went from ${NPM.points[0].value} weekly downloads at launch to ${NPM.points.at(-1).value} last week, one public release at a time.`}
+            body={`dep-inspector-cli went from ${NPM.points[0].value} weekly downloads at launch to ${NPM.points.at(-1).value} in its best week, one public release at a time.`}
           >
             <DownloadDots />
           </BentoCard>
