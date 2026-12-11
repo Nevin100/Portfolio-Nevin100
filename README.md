@@ -2,7 +2,7 @@
 
 My personal site, live at **[nevinbali.me](https://nevinbali.me)**.
 
-![Nevin Bali, AI engineer who ships to production](public/og-image.png)
+![Nevin Bali, AI engineer who ships to production](public/og-hero.png)
 
 I build agentic AI systems that run in production, the Next.js and FastAPI products around them, and the AWS infrastructure they ship on. I am also the growth and operations lead on Geek Room's global team, a 150K+ builder community.
 

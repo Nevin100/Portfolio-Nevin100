@@ -7,14 +7,14 @@ import { ArrowLeft, CaretRight } from "@phosphor-icons/react";
 import { EMAIL } from "../lib/site";
 import { GA_ID } from "../lib/analytics";
 
-const URL = "https://nevinbali.me/privacy";
+const URL = "https://www.nevinbali.me/privacy";
 const UPDATED = "9 December 2026";
 
 const breadcrumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://nevinbali.me/" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.nevinbali.me/" },
     { "@type": "ListItem", position: 2, name: "Privacy policy", item: URL },
   ],
 };
