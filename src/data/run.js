@@ -9,7 +9,7 @@ export const STATIONS = [
     label: "Run started",
     lines: ["I build AI agents", "that run in production."],
     body: "Full stack and AI engineer from New Delhi. I design agentic LangGraph systems, the Next.js and FastAPI products around them, and the AWS infrastructure they run on.",
-    chips: ["2 production internships", "900+ npm downloads in 30 days", "150K+ builder community"],
+    chips: ["2 production internships", "900+ npm downloads last month", "150K+ builder community"],
     primary: { label: "Start a conversation", target: "contact" },
     hint: "Scroll to run the graph",
   },
@@ -35,7 +35,7 @@ export const STATIONS = [
     node: "Tools",
     label: "Selected work",
     lines: ["Shipped,", "not just demoed."],
-    body: "dep-inspector-cli passed 900 downloads on npm in the last 30 days. NewsMail sends AI written newsletters at 99.9% uptime. Invoicer bills in credits through Razorpay.",
+    body: "dep-inspector-cli did 900+ downloads on npm last month. NewsMail sends AI written newsletters at 99.9% uptime. Invoicer bills in credits through Razorpay.",
     stepOff: { label: "Projects", target: "projects" },
   },
   {

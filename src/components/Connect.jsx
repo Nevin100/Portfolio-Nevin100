@@ -3,7 +3,7 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, PaperPlaneTilt, CheckCircle, WarningCircle, CircleNotch, Copy, Check } from "@phosphor-icons/react";
-import { SiGithub, SiLeetcode, SiDevdotto, SiHashnode, SiX, SiInstagram } from "react-icons/si";
+import { SiGithub, SiDevdotto, SiHashnode, SiX, SiInstagram } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 
 import Section from "./ui/Section";
@@ -19,7 +19,6 @@ const PROFILES = [
   { name: "LinkedIn", handle: "@nevinbali1012", href: SOCIALS.linkedin, Icon: FaLinkedin },
   { name: "X", handle: "@nevvv_devvv", href: SOCIALS.x, Icon: SiX },
   { name: "Instagram", handle: "@nevvv_devvvv", href: SOCIALS.instagram, Icon: SiInstagram },
-  { name: "LeetCode", handle: "@Nevin_100", href: SOCIALS.leetcode, Icon: SiLeetcode },
   { name: "dev.to", handle: "@nevin100", href: SOCIALS.devto, Icon: SiDevdotto },
   { name: "Hashnode", handle: "nevinbali", href: SOCIALS.hashnode, Icon: SiHashnode },
 ];

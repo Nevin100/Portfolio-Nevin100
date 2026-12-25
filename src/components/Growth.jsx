@@ -169,7 +169,7 @@ function ProjectCurve() {
             <Package size={22} />
           </span>
           <div>
-            <p className="caption-5 font-mono text-base-content/50">Weekly npm downloads, first publish to today</p>
+            <p className="caption-5 font-mono text-base-content/50">Weekly npm downloads, first publish to best week</p>
             <p className="title-2 text-base-content">dep-inspector-cli · release by release</p>
           </div>
         </div>

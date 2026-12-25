@@ -12,7 +12,6 @@ export const SOCIALS = {
   instagram: "https://www.instagram.com/nevvv_devvvv/",
   devto: "https://dev.to/nevin100",
   hashnode: "https://nevinbali.hashnode.dev/",
-  leetcode: "https://leetcode.com/u/Nevin_100/",
   geekroom: "https://www.geekroom.co.in/",
 };
 

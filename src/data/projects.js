@@ -13,7 +13,6 @@ import notify from "../assets/projects/5.webp";
 import restaura from "../assets/projects/6.webp";
 import reactin3d from "../assets/projects/9.webp";
 import apiSentinel from "../assets/projects/api-sentinel.webp";
-import complyNext from "../assets/projects/complynext.webp";
 
 export const KINDS = ["All", "AI", "Full stack", "DevOps"];
 
@@ -52,59 +51,6 @@ export const CASE_STUDY = {
 
 export const PROJECTS = [
   {
-    name: "API Sentinel",
-    tagline: "API monitoring and debugging platform",
-    kind: ["DevOps", "Full stack"],
-    featured: true,
-    image: apiSentinel,
-    github: "https://github.com/Nevin100/API-Sentinel",
-    link: "https://sentinel.nevinbali.me/",
-    description:
-      "Watches your endpoints around the clock, logs every request you fire, and breaks slow responses down phase by phase: DNS, TCP, TLS and time to first byte. When an endpoint keeps failing, it pings Discord before your users notice.",
-    highlights: [
-      "Uptime checks on a schedule, with p50, p95 and p99 latency and a daily heatmap",
-      "A lightweight request tester with collections and per environment variables",
-      "Prometheus metrics for Grafana, and Discord alerts that resolve themselves on recovery",
-    ],
-    tech: ["FastAPI", "Next.js", "PostgreSQL", "Redis", "Docker", "Prometheus", "Grafana", "APScheduler"],
-  },
-  {
-    name: "ComplyNext",
-    tagline: "RBI compliance intelligence for NBFCs",
-    kind: ["AI", "Full stack"],
-    featured: true,
-    image: complyNext,
-    github: "https://github.com/Nevin100/ComplyNext-Minor_Project",
-    link: "https://comply-next-minor-project.vercel.app",
-    description:
-      "A multi tenant compliance platform for NBFCs and co operative banks. A deterministic rule engine classifies the loan book by RBI's exact day past due norms, and a RAG pipeline searches live scraped RBI circulars with cited sources.",
-    highlights: [
-      "Standard, SMA 0, 1, 2 and NPA classification, with misclassification flags",
-      "LangGraph policy gap agents on Groq: retriever, comparer and explainer",
-      "Circular change monitor every 12 hours, and an evaluation set of 25 NPA test cases",
-    ],
-    tech: ["FastAPI", "Next.js", "LangGraph", "Groq", "ChromaDB", "sentence-transformers", "SQLAlchemy", "BeautifulSoup"],
-    note: "Minor project at MSIT, built with Sanidhya Vats and Ayush Tomer.",
-  },
-  {
-    name: "NewsMail",
-    tagline: "AI newsletter platform",
-    metric: { value: "99.9%", label: "uptime on AWS ECS Fargate" },
-    kind: ["AI", "DevOps"],
-    featured: true,
-    image: newsmail,
-    github: "https://github.com/Nevin100/NewsMail",
-    link: "https://newsmail.nevinbali.me/",
-    description:
-      "Writes newsletter content with Groq, scrapes tech news with Cheerio, and sends in bulk through Resend. Runs on AWS ECS Fargate with 99.9% uptime.",
-    highlights: [
-      "GitHub Actions pipeline with Docker builds and rolling deploys",
-      "Cloudflare WAF, ALB routing and two tier rate limiting",
-      "AWS Secrets Manager, so no credentials live in code",
-    ],
-    tech: ["MERN", "Groq", "Resend", "Docker", "AWS ECS Fargate", "ECR", "ALB", "Cloudflare", "CloudWatch"],
-  },
-  {
     name: "Invoicer v1",
     tagline: "Invoice and finance SaaS",
     kind: ["AI", "Full stack"],
@@ -124,7 +70,7 @@ export const PROJECTS = [
   {
     name: "dep-inspector-cli",
     tagline: "DevOps security scanner on npm",
-    metric: { value: "900+", label: "npm downloads in 30 days" },
+    metric: { value: "900+", label: "npm downloads last month" },
     kind: ["DevOps"],
     featured: true,
     image: depInspector,
@@ -138,6 +84,41 @@ export const PROJECTS = [
       "Five post dev.to series from first publish to v2.4.0",
     ],
     tech: ["TypeScript", "Node.js", "Python", "Commander.js", "Groq", "SARIF"],
+  },
+  {
+    name: "API Sentinel",
+    tagline: "API monitoring and debugging platform",
+    kind: ["DevOps", "Full stack"],
+    featured: true,
+    image: apiSentinel,
+    github: "https://github.com/Nevin100/API-Sentinel",
+    link: "https://sentinel.nevinbali.me/",
+    description:
+      "Watches your endpoints around the clock, logs every request you fire, and breaks slow responses down phase by phase: DNS, TCP, TLS and time to first byte. When an endpoint keeps failing, it pings Discord before your users notice.",
+    highlights: [
+      "Uptime checks on a schedule, with p50, p95 and p99 latency and a daily heatmap",
+      "A lightweight request tester with collections and per environment variables",
+      "Prometheus metrics for Grafana, and Discord alerts that resolve themselves on recovery",
+    ],
+    tech: ["FastAPI", "Next.js", "PostgreSQL", "Redis", "Docker", "Prometheus", "Grafana", "APScheduler"],
+  },
+  {
+    name: "NewsMail",
+    tagline: "AI newsletter platform",
+    metric: { value: "99.9%", label: "uptime on AWS ECS Fargate" },
+    kind: ["AI", "DevOps"],
+    featured: true,
+    image: newsmail,
+    github: "https://github.com/Nevin100/NewsMail",
+    link: "https://newsmail.nevinbali.me/",
+    description:
+      "Writes newsletter content with Groq, scrapes tech news with Cheerio, and sends in bulk through Resend. Runs on AWS ECS Fargate with 99.9% uptime.",
+    highlights: [
+      "GitHub Actions pipeline with Docker builds and rolling deploys",
+      "Cloudflare WAF, ALB routing and two tier rate limiting",
+      "AWS Secrets Manager, so no credentials live in code",
+    ],
+    tech: ["MERN", "Groq", "Resend", "Docker", "AWS ECS Fargate", "ECR", "ALB", "Cloudflare", "CloudWatch"],
   },
   {
     name: "InteliMail",

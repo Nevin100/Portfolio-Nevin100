@@ -228,9 +228,9 @@ export default function GeekRoom() {
         </div>
         <Reveal delay={0.12}>
           <p className="body-3 mt-6 max-w-2xl text-base-content/60">
-            Events I led or helped run as part of the core team: <span className="text-base-content">lead organizer and mentor</span> on Code
-            Cubicle 6.0, and <span className="text-base-content">organizer</span> on Code Kshetra 2.0, the Global AI Hackathon, Pears and
-            Infer-a-thon.
+            Events I led or helped run as part of the core team: <span className="text-base-content">lead organizer</span> on the Global AI
+            Hackathon, <span className="text-base-content">lead organizer and mentor</span> on Code Cubicle 6.0, and{" "}
+            <span className="text-base-content">organizer</span> on Code Kshetra 2.0, Infer-a-thon and Pears.
           </p>
         </Reveal>
       </div>

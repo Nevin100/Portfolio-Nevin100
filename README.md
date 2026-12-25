@@ -23,11 +23,10 @@ I build agentic AI systems that run in production, the Next.js and FastAPI produ
 | Project | What it is |
 |---|---|
 | [DevDocAI](https://devdocai.nevinbali.me/) | Six LangGraph agents that write and update engineering docs from a GitHub repo, with human review. AWS ECS Fargate. |
-| [API Sentinel](https://sentinel.nevinbali.me/) | API monitoring and debugging: uptime checks, a request tester, DNS to TTFB timing, Discord alerts, Prometheus metrics. |
-| [ComplyNext](https://comply-next-minor-project.vercel.app) | RBI compliance intelligence for NBFCs: a deterministic NPA rule engine and RAG over live RBI circulars. |
-| [NewsMail](https://newsmail.nevinbali.me/) | AI newsletter platform on AWS ECS Fargate, 99.9% uptime. |
 | [Invoicer](https://invoicer.nevinbali.me/) | Invoicing SaaS with credit based billing, Razorpay and AI business reports. |
-| [dep-inspector-cli](https://www.npmjs.com/package/dep-inspector-cli) | npm security scanner for Node.js and Python projects, 900+ downloads in the last 30 days. |
+| [dep-inspector-cli](https://www.npmjs.com/package/dep-inspector-cli) | npm security scanner for Node.js and Python projects, 900+ downloads last month. |
+| [API Sentinel](https://sentinel.nevinbali.me/) | API monitoring and debugging: uptime checks, a request tester, DNS to TTFB timing, Discord alerts, Prometheus metrics. |
+| [NewsMail](https://newsmail.nevinbali.me/) | AI newsletter platform on AWS ECS Fargate, 99.9% uptime. |
 
 ## Built with
 

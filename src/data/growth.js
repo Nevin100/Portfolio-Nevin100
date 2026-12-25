@@ -1,8 +1,7 @@
-// Building in public, in numbers. Sources: npm public API, X analytics and
-// profile screenshots (9 Dec 2026), LinkedIn screenshots and export, the dev.to
-// dashboard, the GitHub public API and a LeetCode profile screenshot. Updated
-// 11 Dec 2026 with Nevin's latest LinkedIn, X, Instagram and Cloudflare numbers
-// and the npm API (511 last week, 904 in 30 days).
+// Building in public, in numbers. Sources: the npm public API, the dev.to
+// dashboard, the GitHub public API, and the LinkedIn, X, Instagram and
+// Cloudflare numbers Nevin reported on 25 Dec 2026. npm showed 1,068 downloads
+// for 24 Nov to 23 Dec 2026, stated everywhere as "900+ last month".
 
 import { SOCIALS } from "../lib/site";
 
@@ -27,79 +26,6 @@ export const NPM_CURVE = [
   { label: "Best week", value: 799 },
 ];
 
-// Follower count on X over eleven days of daily posting.
-export const X_FOLLOWERS = [
-  { label: "28 Nov", value: 359 },
-  { label: "29 Nov", value: 435 },
-  { label: "30 Nov", value: 490 },
-  { label: "4 Dec", value: 500 },
-  { label: "Day 17", value: 589 },
-  { label: "9 Dec", value: 592 },
-];
-
-export const CHANNELS = [
-  {
-    id: "x",
-    name: "X",
-    handle: "@nevvv_devvv",
-    href: SOCIALS.x,
-    headline: { value: "24K", label: "impressions" },
-    stats: [
-      { value: "7.9%", label: "engagement rate" },
-      { value: "435", label: "replies" },
-      { value: "+65%", label: "followers in 11 days" },
-    ],
-  },
-  {
-    id: "linkedin",
-    name: "LinkedIn",
-    handle: "nevinbali1012",
-    href: SOCIALS.linkedin,
-    headline: { value: "5,922", label: "followers" },
-    stats: [
-      { value: "42K", label: "post impressions" },
-      { value: "13K", label: "on the best post" },
-      { value: "1,595", label: "likes" },
-    ],
-  },
-  {
-    id: "devto",
-    name: "dev.to",
-    handle: "@nevin100",
-    href: SOCIALS.devto,
-    headline: { value: "1,181", label: "followers" },
-    stats: [
-      { value: "19", label: "posts published" },
-      { value: "2", label: "complete build series" },
-      { value: "7", label: "parts on DevDocAI" },
-    ],
-  },
-  {
-    id: "github",
-    name: "GitHub",
-    handle: "@Nevin100",
-    href: SOCIALS.github,
-    headline: { value: "106", label: "public repositories" },
-    stats: [
-      { value: "74", label: "original repos" },
-      { value: "2023", label: "shipping since" },
-      { value: "1", label: "npm package in use" },
-    ],
-  },
-  {
-    id: "leetcode",
-    name: "LeetCode",
-    handle: "Nevin_100",
-    href: SOCIALS.leetcode,
-    headline: { value: "1,480", label: "contest rating" },
-    stats: [
-      { value: "100", label: "day streak badge" },
-      { value: "2x", label: "50 day badges" },
-      { value: "3", label: "streak badges earned" },
-    ],
-  },
-];
-
 export const WRITING = [
   {
     title: "Building DevDocAI",
@@ -117,15 +43,14 @@ export const WRITING = [
 
 // Every personal number in one list, largest first, for the number rows.
 export const NUMBERS = [
-  { value: "42K", tag: "LinkedIn", label: "post impressions", href: SOCIALS.linkedin },
-  { value: "24K", tag: "X", label: "impressions", href: SOCIALS.x },
-  { value: "5,922", tag: "LinkedIn", label: "followers", href: SOCIALS.linkedin },
+  { value: "44K+", tag: "LinkedIn", label: "post impressions", href: SOCIALS.linkedin },
+  { value: "38K+", tag: "X", label: "impressions in 3 months", href: SOCIALS.x },
+  { value: "6K", tag: "LinkedIn", label: "followers, approximately", href: SOCIALS.linkedin },
+  { value: "3.4K+", tag: "Instagram", label: "views on the first reel", href: SOCIALS.instagram },
   { value: "1,595", tag: "LinkedIn", label: "likes on 5 posts", href: SOCIALS.linkedin },
-  { value: "1,480", tag: "LeetCode", label: "contest rating", href: SOCIALS.leetcode },
   { value: "1,181", tag: "dev.to", label: "followers", href: SOCIALS.devto },
-  { value: "904", tag: "npm", label: "downloads of dep-inspector-cli in 30 days", href: NPM.link },
-  { value: "592", tag: "X", label: "followers, up 65% in 11 days", href: SOCIALS.x },
-  { value: "511", tag: "npm", label: "downloads of dep-inspector-cli last week", href: NPM.link },
+  { value: "900+", tag: "npm", label: "downloads of dep-inspector-cli last month", href: NPM.link },
+  { value: "710+", tag: "X", label: "followers", href: SOCIALS.x },
   { value: "106", tag: "GitHub", label: "public repositories", href: SOCIALS.github },
   { value: "19", tag: "dev.to", label: "posts published", href: SOCIALS.devto },
 ];
@@ -139,15 +64,14 @@ export const TRACTION = [
   { value: "5K", tag: "HireWire", label: "DNS queries on hirewire.nevinbali.me in 30 days", href: "https://hirewire.nevinbali.me/" },
   { value: "4K", tag: "NewsMail", label: "DNS queries on newsmail.nevinbali.me in 30 days", href: "https://newsmail.nevinbali.me/" },
   { value: "4K", tag: "InteliMail", label: "DNS queries on intelimail.nevinbali.me in 30 days", href: "https://intelimail.nevinbali.me/" },
-  { value: "904", tag: "npm", label: "dep-inspector-cli downloads in 30 days", href: NPM.link },
+  { value: "900+", tag: "npm", label: "dep-inspector-cli downloads last month", href: NPM.link },
 ];
 
-// Instagram: the public profile (9 Dec 2026) and the reel view count Nevin
-// posted on X ("a reel on database sharding ... got 2.2K+ views"), now 3.4K+
-// as of 11 Dec 2026.
+// Instagram: followers (25 Dec 2026) and the reel view count Nevin
+// posted on X ("a reel on database sharding ... got 2.2K+ views"), now 3.4K+.
 export const INSTAGRAM = {
   handle: "@nevvv_devvvv",
   href: SOCIALS.instagram,
   reelViews: "3.4K+",
-  followers: "55",
+  followers: "65",
 };

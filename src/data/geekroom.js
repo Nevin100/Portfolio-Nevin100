@@ -39,8 +39,25 @@ export const ROLE = {
 };
 
 // Flagship events. `lead` is the headline traction number and `stats` the
-// rest, from each event page or the source named next to it.
+// rest, from each event page or the source named next to it. Global AI Hackathon
+// and Infer-a-thon totals are from Nevin (25 Dec 2026). Order is Nevin's; the
+// first two are the large tickets.
 export const EVENTS = [
+  {
+    name: "Global AI Hackathon",
+    slug: "global-ai-hackathon",
+    format: "Fully virtual · one month build",
+    role: "Lead organizer",
+    lead: { value: "60+", label: "countries building" },
+    stats: [
+      { value: "1,700+", label: "teams" },
+      { value: "27K+", label: "impressions" },
+      { value: "1 mo", label: "to build" },
+    ],
+    partners: ["Bifrost by Maxim AI", "Tavily", "Omnidimension", "Pathway"],
+    link: "https://www.geekroom.co.in/event/global-ai-hackathon",
+    size: "lg",
+  },
   {
     name: "Code Kshetra 2.0",
     slug: "ck2.0",
@@ -58,6 +75,21 @@ export const EVENTS = [
     size: "lg",
   },
   {
+    name: "Infer-a-thon with Superlinked",
+    slug: "infer-a-thon",
+    format: "Global agentic AI hackathon · 7 day build",
+    role: "Organizer",
+    lead: { value: "1,000+", label: "registrations" },
+    stats: [
+      { value: "30+", label: "countries" },
+      { value: "400+", label: "companies" },
+      { value: "14.7K+", label: "page views" },
+    ],
+    note: "Two tracks, ten finalist teams. Reach figures from Superlinked's own post.",
+    partners: ["Superlinked", "Kiro"],
+    link: "https://www.geekroom.co.in/event/infer-a-thon",
+  },
+  {
     name: "Code Cubicle 6.0",
     slug: "cc6.0",
     format: "Finale at Paytm, Noida",
@@ -71,21 +103,6 @@ export const EVENTS = [
     note: "24,332 page views, 15.2% view to registration, 588 community referrals and 500+ working professionals.",
     partners: ["Logitech", "Qdrant", "Pathway", "HackCulture"],
     link: "https://www.geekroom.co.in/event/cc6.0",
-    size: "lg",
-  },
-  {
-    name: "Global AI Hackathon",
-    slug: "global-ai-hackathon",
-    format: "Fully virtual · one month build",
-    role: "Organizer",
-    lead: { value: "50+", label: "countries building" },
-    stats: [
-      { value: "1 to 4", label: "builders a team" },
-      { value: "1 mo", label: "to build" },
-      { value: "2 wk", label: "submission window" },
-    ],
-    partners: ["Bifrost by Maxim AI", "Tavily", "Omnidimension", "Pathway"],
-    link: "https://www.geekroom.co.in/event/global-ai-hackathon",
   },
   {
     name: "Pears Global Hackathon",
@@ -99,21 +116,6 @@ export const EVENTS = [
     ],
     partners: ["Holepunch", "Pears"],
     link: "https://www.geekroom.co.in/event/pears",
-  },
-  {
-    name: "Infer-a-thon with Superlinked",
-    slug: "infer-a-thon",
-    format: "Global agentic AI hackathon · 7 day build",
-    role: "Organizer",
-    lead: { value: "1,000+", label: "approved registrations" },
-    stats: [
-      { value: "30", label: "countries" },
-      { value: "400+", label: "companies" },
-      { value: "14.7K+", label: "page views" },
-    ],
-    note: "Two tracks, ten finalist teams. Reach figures from Superlinked's own post.",
-    partners: ["Superlinked", "Kiro"],
-    link: "https://www.geekroom.co.in/event/infer-a-thon",
   },
   {
     name: "HackBLR",

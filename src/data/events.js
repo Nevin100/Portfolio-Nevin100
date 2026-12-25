@@ -66,7 +66,7 @@ export const ALL_EVENTS = [
     fit: "cover",
     lead: { value: "$11.5K", label: "prize pool, $1,000 of it cash" },
     highlights: ["Open to builders from any country", "Fully virtual, teams of 1 to 4"],
-    role: "Organizer",
+    role: "Lead organizer",
     link: "https://www.geekroom.co.in/event/global-ai-hackathon",
   },
   {

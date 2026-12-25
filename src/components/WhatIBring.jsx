@@ -62,20 +62,22 @@ const N = POINTS.length;
 const STEP_MS = 6000;
 const pad = (n) => String(n).padStart(2, "0");
 
-/**
- * Pin and scroll through the points on laptops and up; tap through them on phones.
- * Short laptop windows (under 760px tall) get a compact stage so it still fits.
- */
-function usePinned() {
-  const [pinned, setPinned] = useState(false);
+// Laptops and up pin the section and scroll through the points. Windows under
+// 760px tall get a compact stage so it still fits. Below 1024px wide there is no
+// stage at all: every point is stacked with its own picture (StackedPoints).
+const WIDE = "(min-width: 1024px)";
+const PINNED = "(min-width: 1024px) and (min-height: 560px)";
+
+function useMedia(query) {
+  const [on, setOn] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 560px)");
-    const set = () => setPinned(mq.matches);
+    const mq = window.matchMedia(query);
+    const set = () => setOn(mq.matches);
     set();
     mq.addEventListener("change", set);
     return () => mq.removeEventListener("change", set);
-  }, []);
-  return pinned;
+  }, [query]);
+  return on;
 }
 
 /** The picture. Product screens show whole, in a browser frame; photos fill it. */
@@ -112,6 +114,25 @@ function Frame({ p, reduce }) {
   );
 }
 
+/** Phones and tablets: all four points in the page flow, each with its picture. */
+function StackedPoints({ reduce }) {
+  return (
+    <ol className="mt-10 grid gap-12 sm:grid-cols-2 sm:gap-x-6 lg:hidden">
+      {POINTS.map((pt, i) => (
+        <Reveal as="li" key={pt.title} className="min-w-0">
+          <Frame p={pt} reduce={reduce} />
+          <h3 className="shout mt-5 flex items-baseline gap-3 text-base-content">
+            <span className="caption-4 font-mono text-primary">{pad(i + 1)}</span>
+            {pt.shout}
+          </h3>
+          <p className="title-3 mt-2 text-base-content/80">{pt.title}</p>
+          <p className="body-6 mt-2 text-base-content/60">{pt.body}</p>
+        </Reveal>
+      ))}
+    </ol>
+  );
+}
+
 /** Thin bar under the active line: scroll position when pinned, a timer otherwise. */
 function StepBar({ pinned, running, progress, active }) {
   const seg = useTransform(progress, (v) => Math.min(1, Math.max(0, v * N - active)));
@@ -135,18 +156,19 @@ function StepBar({ pinned, running, progress, active }) {
 export default function WhatIBring() {
   const reduce = useReducedMotion();
   const ref = useRef(null);
-  const pinned = usePinned() && !reduce;
+  const wide = useMedia(WIDE);
+  const pinned = useMedia(PINNED) && !reduce;
   const inView = useInView(ref, { margin: "-20% 0px -20% 0px" });
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const running = !pinned && inView && !paused && !reduce;
+  const running = wide && !pinned && inView && !paused && !reduce;
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     if (pinned) setActive(Math.min(N - 1, Math.max(0, Math.floor(v * N))));
   });
 
-  // Phones: step through on a timer while the section is on screen.
+  // Wide but too short to pin: step through on a timer while on screen.
   useEffect(() => {
     if (!running) return;
     const id = window.setTimeout(() => setActive((a) => (a + 1) % N), STEP_MS);
@@ -184,7 +206,9 @@ export default function WhatIBring() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.16} as="ol" className="mt-8 border-t hairline [@media(max-height:760px)]:lg:mt-6" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+            <StackedPoints reduce={reduce} />
+
+            <Reveal delay={0.16} as="ol" className="mt-8 hidden border-t lg:block hairline [@media(max-height:760px)]:lg:mt-6" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
               {POINTS.map((pt, i) => {
                 const on = i === active;
                 return (
@@ -239,7 +263,7 @@ export default function WhatIBring() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.1} className="relative flex flex-col">
+          <Reveal delay={0.1} className="relative hidden flex-col lg:flex">
             <Wireframe shape="ico" className="absolute -top-24 right-2 hidden h-20 w-20 lg:block [@media(max-height:760px)]:!hidden" />
             {/* On short windows the frame is capped by height, so the caption still fits. */}
             <TiltCard max={5} className="relative w-full lg:max-w-[calc((100svh-16rem)*1.6)]">

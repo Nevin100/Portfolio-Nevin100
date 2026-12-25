@@ -201,7 +201,7 @@ export default function Projects() {
       index={3}
       inner={false}
       className="!pb-0"
-      intro="An API monitoring platform, an RBI compliance system, an AI newsletter platform, a finance SaaS, an npm package people install every week, and the rest of what I have shipped."
+      intro="A finance SaaS, a security scanner on npm, an API monitoring platform, an AI newsletter platform, and the rest of what I have shipped."
       action={
         <a href={SOCIALS.github} target="_blank" rel="noopener noreferrer" className="btn-hud">
           All code on GitHub

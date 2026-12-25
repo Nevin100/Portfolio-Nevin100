@@ -31,11 +31,11 @@ export const FAQS = [
   },
   {
     q: "Can I see your code?",
-    a: "Yes. Almost every project on this page links to a public GitHub repository, and dep-inspector-cli is published on npm, where it passed 900 downloads in the last 30 days.",
+    a: "Yes. Almost every project on this page links to a public GitHub repository, and dep-inspector-cli is published on npm, where it did 900+ downloads last month.",
   },
   {
     q: "What do you do at Geek Room?",
-    a: "I am the growth and operations lead for its global team. Geek Room is a 150K+ builder community; I run growth, operations and chapters, and I have organized 10+ hackathons including Code Kshetra 2.0 and Code Cubicle 6.0.",
+    a: "I am the growth and operations lead for its global team. Geek Room is a 150K+ builder community; I run growth, operations and chapters, and I have organized 10+ hackathons including the Global AI Hackathon, Code Kshetra 2.0 and Code Cubicle 6.0.",
   },
   {
     q: "Do you write about your work?",
